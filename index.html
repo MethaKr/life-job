@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<main>
+  <header>
+    <h1>รับเขียนโค้ด<br>และทำระบบให้งานของคุณ</h1>
+    <p>เปลี่ยนงานเอกสารและงานซ้ำ ๆ ให้เป็นระบบที่ใช้ง่าย</p>
+    <a class="btn" id="toContact" href="#contact">เล่างานให้ฟัง</a>
+    <!-- <a class="btn line" href="https://line.me/R/ti/p/%40yourid" target="_blank" rel="noopener">แอด LINE OA</a> -->
+  </header>
+
+  <h2>บริการ</h2>
+  <dl>
+    <div><dt>เว็บไซต์</dt><dd>เว็บแนะนำธุรกิจ หน้าผลงาน และหน้าติดต่อ รองรับมือถือ</dd></div>
+    <div><dt>Application</dt><dd>แอปสำหรับใช้งานในร้านค้าและหน่วยงาน ตามความต้องการของคุณ</dd></div>
+    <div><dt>LINE OA</dt><dd>ตั้งค่าบัญชีทางการ ออกแบบ Rich Menu ตอบข้อความอัตโนมัติ และเชื่อมกับ Google Sheets</dd></div>
+    <div><dt>เว็บแอป</dt><dd>ฟอร์ม ระบบจอง ระบบจัดการข้อมูล</dd></div>
+    <div><dt>Google Sheets และ Apps Script</dt><dd>รายงานอัตโนมัติ แจ้งเตือน ลดการกรอกซ้ำ</dd></div>
+    <div><dt>Database</dt><dd>ออกแบบฐานข้อมูล สร้างระบบเพิ่ม ค้นหา และแก้ไขข้อมูล ย้ายข้อมูลจาก Excel และสำรองข้อมูล (MySQL, Google Sheets)</dd></div>
+    <div><dt>บอทและระบบอัตโนมัติ</dt><dd>สคริปต์ Python ช่วยทำงานประจำ</dd></div>
+  </dl>
+
+  <h2>ตัวอย่างงาน</h2>
+  <dl>
+    <div><dt>ระบบทะเบียนครุภัณฑ์</dt><dd>เก็บข้อมูลใน Google Sheets พร้อมแจ้งเตือนบนเบราว์เซอร์</dd></div>
+    <div><dt>เว็บจัดตารางเวร</dt><dd>ลงเวร ลา และให้หัวหน้าอนุมัติก่อนประกาศ</dd></div>
+  </dl>
+
+  <h2 id="contact">ติดต่องาน</h2>
+  <p>ทักผ่าน LINE หรือกรอกฟอร์มด้านล่าง</p>
+  <p><a class="btn line" href="https://line.me/R/ti/p/%40yourid" target="_blank" rel="noopener">แอด LINE OA</a></p>
+  <form id="form">
+    <label>ชื่อ<input name="name" required maxlength="100"></label>
+    <label>เบอร์โทร, LINE หรืออีเมล<input name="contact" required maxlength="100"></label>
+    <label>บริการที่สนใจ
+      <select name="service"><option>เว็บไซต์</option><option>Application</option><option>เว็บแอป</option><option>Google Sheets / Apps Script</option><option>บอท / ระบบอัตโนมัติ</option><option>LINE OA</option><option>Database</option><option>อื่น ๆ</option></select>
+    </label>
+    <label id="otherBox" hidden>ระบุบริการที่ต้องการ<input name="other" maxlength="40" disabled></label>
+    <label>รายละเอียดงาน<textarea name="detail" rows="5" required maxlength="2000"></textarea></label>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn" id="send">ส่งข้อความ</button>
+    <p id="msg" role="status"></p>
+  </form>
+</main>
+<script>
+  const form = document.getElementById('form');
+  const send = document.getElementById('send');
+  const msg = document.getElementById('msg');
+  const service = form.elements.service;
+  const other = form.elements.other;
+  const otherBox = document.getElementById('otherBox');
+  function toggleOther() {
+    const show = service.value === 'อื่น ๆ';
+    otherBox.hidden = !show;
+    other.disabled = !show;
+    other.required = show;
+  }
+  service.addEventListener('change', toggleOther);
+  form.addEventListener('reset', () => setTimeout(toggleOther));
+  document.getElementById('toContact').addEventListener('click', e => {
+    e.preventDefault();
+    document.getElementById('contact').scrollIntoView({behavior: 'smooth'});
+  });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    if (data.other) data.service += ': ' + data.other;
+    send.disabled = true;
+    msg.textContent = 'กำลังส่ง...';
+    google.script.run
+      .withSuccessHandler(() => {
+        form.reset();
+        send.disabled = false;
+        msg.textContent = 'ส่งข้อความแล้ว ขอบคุณครับ';
+      })
+      .withFailureHandler(() => {
+        send.disabled = false;
+        msg.textContent = 'ส่งไม่สำเร็จ กรุณาลองอีกครั้ง';
+      })
+      .saveContact(data);
+  });
+</script>
+</body>
+</html>

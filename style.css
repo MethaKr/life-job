@@ -1,0 +1,130 @@
+:root {
+  --bg: #f4f7fb;
+  --card: #fff;
+  --ink: #12233d;
+  --muted: #53627a;
+  --blue: #1d5bd8;
+  --line: #cfd9e8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.7 'IBM Plex Sans Thai', sans-serif;
+}
+
+main {
+  max-width: 680px;
+  margin: auto;
+  padding: 0 20px 40px;
+}
+
+header {
+  padding: 56px 0 32px;
+}
+
+h1 {
+  font-size: clamp(32px, 9vw, 52px);
+  line-height: 1.25;
+  margin: 0 0 12px;
+}
+
+h2 {
+  margin: 40px 0 12px;
+  font-size: 22px;
+}
+
+p {
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+
+.btn {
+  display: inline-block;
+  background: var(--blue);
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn.line {
+  background: #047a37;
+}
+
+.btn:disabled {
+  opacity: .6;
+}
+
+dl {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+dl div {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+dt {
+  font-weight: 700;
+}
+
+dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+form {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  background: #fff;
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid #8bb0ff;
+  outline-offset: 2px;
+}
+
+.hp {
+  position: absolute;
+  left: -9999px;
+}
+
+#msg {
+  margin: 12px 0 0;
+}
