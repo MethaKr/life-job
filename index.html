@@ -4,9 +4,6 @@
 <meta charset="UTF-8">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-
-<script src="script.js"></script>
-
 </head>
 <body>
 <main>
@@ -50,43 +47,8 @@
     <p id="msg" role="status"></p>
   </form>
 </main>
-<script>
-  const form = document.getElementById('form');
-  const send = document.getElementById('send');
-  const msg = document.getElementById('msg');
-  const service = form.elements.service;
-  const other = form.elements.other;
-  const otherBox = document.getElementById('otherBox');
-  function toggleOther() {
-    const show = service.value === 'อื่น ๆ';
-    otherBox.hidden = !show;
-    other.disabled = !show;
-    other.required = show;
-  }
-  service.addEventListener('change', toggleOther);
-  form.addEventListener('reset', () => setTimeout(toggleOther));
-  document.getElementById('toContact').addEventListener('click', e => {
-    e.preventDefault();
-    document.getElementById('contact').scrollIntoView({behavior: 'smooth'});
-  });
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const data = Object.fromEntries(new FormData(form));
-    if (data.other) data.service += ': ' + data.other;
-    send.disabled = true;
-    msg.textContent = 'กำลังส่ง...';
-    google.script.run
-      .withSuccessHandler(() => {
-        form.reset();
-        send.disabled = false;
-        msg.textContent = 'ส่งข้อความแล้ว ขอบคุณครับ';
-      })
-      .withFailureHandler(() => {
-        send.disabled = false;
-        msg.textContent = 'ส่งไม่สำเร็จ กรุณาลองอีกครั้ง';
-      })
-      .saveContact(data);
-  });
-</script>
+
+<script src="script.js"></script>
+
 </body>
 </html>
