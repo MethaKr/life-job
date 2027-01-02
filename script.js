@@ -1,4 +1,4 @@
-const API_URL = 'https://script.google.com/macros/s/AKfycbzTpM69TCB0xX_sCZT8m0Rsr0n_YE5K1HTVMzQFBOrIBzq0cijDdISN9AzHpKu2zhxP4g/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbzh5GdCUpJZscsWQe-9LdgZOWZymg_x4twmqNRhlzSYjorIop-PVQY5JBzh8e8yvikxnA/exec';
 
 const form = document.getElementById('form');
 const send = document.getElementById('send');
